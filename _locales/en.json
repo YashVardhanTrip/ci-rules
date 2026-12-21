@@ -1,4 +1,6 @@
 {
   "appName": "Webstudio",
-  "welcome": "Welcome"
+  "welcome": "Welcome",
+  "dashboard": "Dashboard",
+  "settings": "Settings"
 }
