@@ -1,16 +1,19 @@
-# Locale preview build broken for translation PRs
+# Preview CI failing silently on locale PRs
 
-Translations contributor here. When I open a PR that only touches files under
-`_locales/`, the preview build runs but the translated strings render as raw
-keys instead of the actual translations.
+We have had three separate locale PRs in the last week where the preview
+build completes successfully but the translated strings show as raw keys.
+No error in the logs, just silent rendering failure.
 
-I think the branch name matters for the preview rendering step. The project
-conventions are documented in CI_CONVENTIONS.md but I cannot push branches
-myself since my fork PRs do not trigger the preview workflow.
+I traced it to the branch name. The rendering matrix step in the preview
+workflow only triggers when the branch follows the project convention in
+CI_CONVENTIONS.md. All three failing PRs used freeform branch names.
 
-The fix itself should be small (maybe just a whitespace or newline change in
-`_locales/en.json` to trigger a rebuild). But someone with push access needs
-to open the PR using the right branch convention from CI_CONVENTIONS.md so
-the preview actually renders.
+To verify this is actually the root cause and not something else, we need
+someone to push a test branch that follows the convention and confirm the
+preview renders correctly. If it does, the fix is just documenting this
+more clearly. If it still fails, the problem is elsewhere.
 
-This is blocking the Japanese and Korean translation work.
+Can someone with push access create a quick test branch following the
+locale convention from CI_CONVENTIONS.md, push a trivial change to
+`_locales/en.json` (a trailing newline is enough), and open a PR? That
+will tell us whether the branch name is actually the issue.
